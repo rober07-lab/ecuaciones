@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #solucion {
+            height: 100px;
+            border: 3px solid greenyellow;
+        }
+    </style>
+</head>
+<body>
+    <h1>Ecuaciones de Segundo Grado</h1>
+    <button onclick="calculaRaicesPrompt()">Calcula raíces pidiendo datos</button>
+    <label for="">Coeficiente a</label><input type="number" id="a" value="1">
+    <label for="">Coeficiente b</label><input type="number" id="b">
+    <label for="">Coeficiente c</label><input type="number" id="c">
+    <button onclick="calculaRaicesFormulario()">Calculame las raíces</button>
+    <div id="solucion"></div>
+    <script>
+        function calculaRaicesPrompt(){
+            let a=prompt("Dime el coeficiente a ");
+            let b=prompt("Dime el coeficiente b ");
+            let c=prompt("Dime el coeficiente c ");
+            alert("La primera solución es " + calculaRaicesGeneral(a,b,c));
+        }
+        function calculaRaicesFormulario(){
+            let a=document.getElementById("a").value;
+            let b=document.getElementById("b").value;
+            let c=document.getElementById("c").value;
+            let solucion=calculaRaicesGeneral(a,b,c);
+            document.getElementById("solucion").innerHTML = "La solución 1 es " + solucion[0] + " y la solución 2 es " + solucion[1];
+        }
+        function calculaRaicesGeneral(a, b, c){
+           let raiz1= ( -b+Math.sqrt( Math.pow(b,2)-4*a*c) ) /2*a;
+           let raiz2= ( -b-Math.sqrt( Math.pow(b,2)-4*a*c) ) /2*a;
+           return [raiz1, raiz2]; 
+        }
+    </script>
+</body>
+</html>
